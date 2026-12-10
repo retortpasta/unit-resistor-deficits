@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=19mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{A Sharp High-Resistance Threshold\\ for Unit-Resistor Networks}
+\author{Prepared for Yusuke Saito with OpenAI Codex}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $n\ge8$, the largest effective resistance attainable with $n$ unit resistors but not with $n$ resistors in the recursive series--parallel--bridge--fork class is $n-111/16$. The proof combines a terminal-bridge reduction, a sharp enough trial-flow bound, and exact finite enumeration through nine edges.
+\end{abstract}
+
+\section{Networks and reduction}
+An admissible network is a connected loopless two-terminal multigraph with distinct terminals $s,t$ and every edge on a simple $s$--$t$ path. Edges have resistance one and count with multiplicity. SPBF networks are generated from unit edges by series and parallel compositions and edge substitution into the bridge and fork templates of OEIS A337516~\cite{spbf}. With terminal labels $0,1$, their edge lists are $(02,03,12,13,23)$ and $(02,03,12,14,23,24,34)$, respectively. SP permits only series and parallel.
+
+Write $D=n-R$ for the deficit, where $R$ is the effective resistance. Every bridge separates the terminals and carries unit current under unit $s$--$t$ flow. Contracting it reduces $n$ and $R$ by one, since the term removed from the flow energy is exactly one and a unit flow on the contraction lifts by assigning the bridge that current. Contract all bridges, leaving an admissible bridge-free core on $m$ edges, or a single vertex for a path. Nonbridges remain nonbridges because each lies on a cycle containing no bridge. The deficit is unchanged. In the reverse direction a series path of unit edges pads a core to any greater size at the same deficit.
+
+Contracting a bridge of an SPBF network keeps it in SPBF, apart from the degenerate one-point core. In a series composition contraction is local to one factor, where a zero-edge factor can be dropped. A parallel composition or a substituted bridge or fork template has edge-disjoint terminal paths and no terminal bridge. This also proves the property recursively after any number of contractions.
+
+\section{Two bounds on the core}
+By edge Menger, a nonempty core has two edge-disjoint $s$--$t$ paths of lengths $a,b$. Send fractions $b/(a+b)$ and $a/(a+b)$ of a unit flow through those paths. Its energy is $ab/(a+b)\le(a+b)/4\le m/4$, an upper bound on $R$ by Thomson's principle. Thus $D\ge3m/4$. Also $R\ge1/m$: signed outgoing currents at $s$ sum to one, so their squared sum is at least $1/\deg(s)\ge1/m$.
+
+If the core is not SP, the upper bound improves to $(m-1)/4$. An edge-disjoint path pair that omits an edge already gives this. Otherwise orient the pair along their paths. If the union has a directed cycle, remove its unit circulation from the integral flow of value two. Deleting remaining circulations and decomposing the flow gives two edge-disjoint paths covering at most $m-1$ edges. If the union is acyclic, the shared vertices occur in the same order on both paths; an inversion makes a directed closed walk. Between successive shared vertices the paths form a parallel pair, and their concatenation is a series of such pairs. The core is then SP, proving the claimed bound by contrapositive.
+
+\section{Finite check and the threshold}
+The exact checker enumerates every bridge-free admissible core through eight edges. Minimum degree two gives at most $m$ vertices; equality forces a cycle (possibly two parallel edges). Otherwise enumerate multisets of pairs of vertices. The union and intersection of the edge sets of all simple terminal paths test admissibility and absence of terminal bridges. The grounded Laplacian minor formula computes the exact effective resistance. A separate recurrence enumerates SPBF values by all positive allocations of unit edges to the factors of each construction. This reproduces the published unrestricted and SPBF counts through eight edges~\cite{spbf,all}. The values agree through seven; at eight the largest of the six unrestricted values outside SPBF is $17/16$. A witness has edges $(04,05,12,13,15,23,25,34)$.
+
+For $D<111/16$, the inequality $D\ge3m/4$ gives $m\le9$. At $m\le7$ every value is SPBF; at $m=8$ the exact check shows no larger missing value. At $m=9$, $R>33/16>2$ forces SP by the improved bound. Padding yields an SPBF realization at the original size.
+
+At $D=111/16$ pad the eight-edge witness to any $n\ge8$. An SPBF realization of the same size and value would have an SPBF core with $m\le9$. For $m\le6$ the required $R$ is negative; for $m=7$ it is $1/16<1/7$; for $m=8$ it is the missing $17/16$; and for $m=9$ it is $33/16>2$, forcing the core to be SP. The nine-edge SP recurrence excludes $33/16$. These cases prove the threshold.
+
+\paragraph{Status.}
+The base finite network counts are prior work~\cite{spbf,all,k}, not new sequence terms. We did not find the across-all-sizes threshold in the sources searched on 10 December 2026; priority is unconfirmed. The note is unrefereed. OpenAI Codex assisted with the proof, exact code and presentation.
+
+\begin{thebibliography}{3}
+\bibitem{spbf} OEIS A337516, Series, parallel, bridge or fork configurations. \url{https://oeis.org/A337516}
+\bibitem{all} OEIS A337517, Electrical networks of identical resistors. \url{https://oeis.org/A337517}
+\bibitem{k} J. Karnofsky, \emph{Ten Resistors}. \url{https://cs.nyu.edu/~gottlieb/tr/overflow/2003-dec-2.pdf}
+\end{thebibliography}
+\end{document}
